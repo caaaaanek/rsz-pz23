@@ -232,7 +232,6 @@ class MovieControllerTest {
 
     @Test
     void create_invalid_returns400WithDetails() throws Exception {
-        // порожня назва, від'ємна ціна, рейтинг > 10, без режисера і жанру
         String invalid = """
                 { "title": "", "price": -5, "rating": 11 }
                 """;

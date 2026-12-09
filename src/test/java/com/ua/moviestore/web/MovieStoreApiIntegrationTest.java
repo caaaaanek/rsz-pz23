@@ -101,7 +101,6 @@ class MovieStoreApiIntegrationTest {
 
     @Test
     void top_seesChangesInUnderlyingTable() throws Exception {
-        // VIEW не зберігає дані — це запит до movies, тож нові рядки видно одразу
         long id = givenMovie("Ще не топ", "Драма", 7.0);
         mockMvc.perform(get("/api/movies/top")).andExpect(jsonPath("$.totalElements").value(0));
 
@@ -170,7 +169,7 @@ class MovieStoreApiIntegrationTest {
     @Test
     void page_withEqualSortValues_pagesDoNotOverlap() throws Exception {
         for (int i = 1; i <= 6; i++) {
-            givenMovie("Однакова ціна " + i, "Драма", 7.0);   // у всіх ціна 150.00
+            givenMovie("Однакова ціна " + i, "Драма", 7.0);
         }
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (int p = 0; p < 3; p++) {
@@ -179,7 +178,6 @@ class MovieStoreApiIntegrationTest {
                     .andReturn().getResponse().getContentAsString();
             objectMapper.readTree(body).get("content").forEach(m -> seen.add(m.get("title").asText()));
         }
-        // без id як другого поля сортування порядок рівних цін не визначений і сторінки могли б перетинатися
         assertThat(seen).hasSize(6);
     }
 

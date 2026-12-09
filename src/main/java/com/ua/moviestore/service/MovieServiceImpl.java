@@ -23,7 +23,6 @@ public class MovieServiceImpl implements MovieService {
     private static final Set<String> SORTABLE = Set.of(
             "id", "title", "director", "price", "year", "durationMinutes", "genre", "rating");
 
-    // запит до VIEW нативний — сортувати можна лише за полями, що збігаються з назвами колонок
     private static final Set<String> TOP_SORTABLE = Set.of("id", "title", "price", "rating");
 
     private final MovieRepository repository;

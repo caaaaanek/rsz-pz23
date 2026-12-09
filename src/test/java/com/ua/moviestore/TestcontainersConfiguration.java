@@ -5,8 +5,6 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.context.annotation.Bean;
 import org.testcontainers.containers.PostgreSQLContainer;
 
-// справжній PostgreSQL у контейнері для @SpringBootTest; @ServiceConnection сам прокидає url/user/password.
-// Контейнер статичний — один на весь прогін, навіть якщо тестові класи піднімають різні контексти Spring.
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 

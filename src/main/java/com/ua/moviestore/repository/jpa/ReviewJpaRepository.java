@@ -11,6 +11,5 @@ public interface ReviewJpaRepository extends JpaRepository<Review, Long> {
 
     List<Review> findByMovieIdOrderById(Long movieId);
 
-    // похідний метод (derived query): Spring Data будує запит з імені — WHERE movie_id = ? + LIMIT/OFFSET + count
     Page<Review> findByMovieId(Long movieId, Pageable pageable);
 }

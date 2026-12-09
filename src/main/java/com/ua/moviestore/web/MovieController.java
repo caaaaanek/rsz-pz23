@@ -41,7 +41,6 @@ public class MovieController {
         return movieService.findAll(genre, minRating);
     }
 
-    // ?page= (з 0), ?size= (типово 20, максимум 100), ?sort=поле,asc|desc
     @GetMapping("/page")
     public PageDto<MovieCardDto> page(@RequestParam(required = false) String genre,
                                       @RequestParam(required = false) Double minRating,
@@ -49,7 +48,6 @@ public class MovieController {
         return movieService.findPage(genre, minRating, pageable);
     }
 
-    // сторінка з VIEW top_rated_movies (rating >= 8); за замовчуванням — найвищий рейтинг спершу
     @GetMapping("/top")
     public PageDto<MovieCardDto> top(@PageableDefault(sort = "rating", direction = Sort.Direction.DESC)
                                      Pageable pageable) {

@@ -14,7 +14,6 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 
 import java.util.List;
 
-// обробляє винятки з усіх контролерів і повертає єдиний формат ErrorResponse
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -24,7 +23,6 @@ public class GlobalExceptionHandler {
         return new ErrorResponse(HttpStatus.NOT_FOUND.value(), "Not Found", ex.getMessage());
     }
 
-    // @Valid не пройшов — перелік полів з проблемами
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handleValidation(MethodArgumentNotValidException ex) {
@@ -35,7 +33,6 @@ public class GlobalExceptionHandler {
                 "Помилка валідації вхідних даних", details);
     }
 
-    // тіло запиту не є коректним JSON
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handleUnreadable(HttpMessageNotReadableException ex) {
@@ -43,14 +40,12 @@ public class GlobalExceptionHandler {
                 "Некоректне тіло запиту");
     }
 
-    // ?sort= за полем, якого немає в білому списку сервісу
     @ExceptionHandler(InvalidSortException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handleInvalidSort(InvalidSortException ex) {
         return new ErrorResponse(HttpStatus.BAD_REQUEST.value(), "Bad Request", ex.getMessage());
     }
 
-    // параметр не того типу, напр. /api/movies/abc або ?minRating=abc
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
